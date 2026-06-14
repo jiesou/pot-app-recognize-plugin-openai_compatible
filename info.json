@@ -37,6 +37,12 @@
         "enable": "启用",
         "disable": "禁用"
       }
+    },
+    {
+      "key": "customParams",
+      "display": "自定义参数(JSON)",
+      "type": "input",
+      "default": ""
     }
   ],
   "language": {

@@ -1,7 +1,7 @@
 async function recognize(base64, lang, options) {
     const { config, utils } = options;
     const { tauriFetch: fetch } = utils;
-    let { apiKey, requestPath, model, customPrompt, thinkMode } = config;
+    let { apiKey, requestPath, model, customPrompt, thinkMode, customParams } = config;
 
     if (!/https?:\/\/.+/.test(requestPath)) {
         requestPath = `https://${requestPath}`;
@@ -34,6 +34,15 @@ async function recognize(base64, lang, options) {
         body.think = false;
     else if (thinkMode == "enable")
         body.think = true;
+
+    if (customParams) {
+        try {
+            const parsed = JSON.parse(customParams);
+            Object.assign(body, parsed);
+        } catch (e) {
+            throw new Error(`自定义参数 JSON 解析失败: ${e.message}`);
+        }
+    }
 
     const headers = { 'Content-Type': 'application/json' };
     if (apiKey) {
